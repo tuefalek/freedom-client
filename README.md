@@ -1,3 +1,5 @@
+<img src="icon.png" width="128" alt="Иконка PigFarm Freedom">
+
 # PigFarm Freedom для Android
 
 **[Скачать последнюю версию](https://github.com/tuefalek/freedom-client/releases/latest)** · [Список изменений](CHANGELOG.md)
