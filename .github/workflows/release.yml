@@ -1,0 +1,24 @@
+# Создаёт релиз из файлов ветки builds. Её целиком перезаписывает scripts/release-android.sh.
+name: release
+on:
+  push:
+    branches: [builds]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c SHA256SUMS
+          tag="v$(cat VERSION)"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Релиз $tag уже есть"; exit 1
+          fi
+          # Имя без версии: на него ведёт постоянная ссылка releases/latest/download/PigFarm-Freedom.apk
+          cp "PigFarm-Freedom-${tag#v}.apk" PigFarm-Freedom.apk
+          sha256sum PigFarm-Freedom.apk >> SHA256SUMS
+          gh release create "$tag" *.apk icon.png SHA256SUMS --target main --title "PigFarm Freedom ${tag#v}" --notes-file NOTES.md
